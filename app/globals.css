@@ -1,26 +1,118 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sicma-orange: #FF7900;
+  --sicma-green: #00A859;
+  --sicma-white: #FFFFFF;
+  --sicma-dark: #1a1a1a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Bootstrap overrides avec couleurs SICMA */
+.bg-primary { background-color: var(--sicma-orange) !important; }
+.bg-success { background-color: var(--sicma-green) !important; }
+.text-primary { color: var(--sicma-orange) !important; }
+.text-success { color: var(--sicma-green) !important; }
+.btn-primary { 
+  background-color: var(--sicma-orange) !important; 
+  border-color: var(--sicma-orange) !important; 
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.btn-primary:hover { 
+  background-color: #e66a00 !important; 
+  border-color: #e66a00 !important; 
+}
+.btn-outline-primary { 
+  color: var(--sicma-orange) !important; 
+  border-color: var(--sicma-orange) !important; 
+}
+.btn-outline-primary:hover { 
+  background-color: var(--sicma-orange) !important; 
+  color: white !important; 
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #f8f9fa;
+  scroll-behavior: smooth;
+}
+
+/* Navigation améliorée */
+.navbar {
+  transition: all 0.3s ease;
+}
+
+/* Cartes améliorées */
+.card {
+  border: none;
+  transition: all 0.3s ease;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Loader personnalisé */
+.spinner-border {
+  animation: spinner-border 0.75s linear infinite;
+}
+
+@keyframes spinner-border {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive design amélioré */
+@media (max-width: 576px) {
+  .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  
+  .display-4 {
+    font-size: 1.75rem !important;
+  }
+  
+  .lead {
+    font-size: 1rem !important;
+  }
+}
+
+/* Effets de hover améliorés */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+}
+
+/* Transition générale pour les interactions */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.3s ease;
+}
+
+/* Amélioration de la scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sicma-orange);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e66a00;
 }
